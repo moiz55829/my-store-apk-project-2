@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Store — Project 1 Prototype</title>
+<style>
+:root{--navy:#102b50;--blue:#1d5fa7;--gold:#c7a24b;--bg:#f3f6fa;--ink:#172536;--muted:#6b7b8d;--line:#e2e8f0;--white:#fff;--green:#16835d;--red:#c44747}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 Inter,system-ui,Arial;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{display:flex;min-height:100vh}.sidebar{width:248px;background:linear-gradient(180deg,#102b50,#163d6b);color:white;padding:18px 14px;flex-shrink:0}.brand{display:flex;align-items:center;gap:11px;padding:5px 8px 22px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#e4c56d,#a9812c);display:grid;place-items:center;color:#102b50;font-weight:900;font-size:18px}.brand strong{font-size:17px;display:block}.brand small{color:#c5d4e5}.navlabel{font-size:10px;letter-spacing:1.4px;color:#9fb5ce;margin:16px 10px 7px}.nav button{width:100%;border:0;background:transparent;color:#dce7f3;padding:11px 12px;text-align:left;border-radius:9px;margin:2px 0;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#ffffff1c;color:white}.nav .ico{width:20px;text-align:center;font-size:16px}.main{min-width:0;flex:1}.topbar{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:5}.top-left{display:flex;align-items:center;gap:12px}.hamb{border:1px solid var(--line);background:white;border-radius:10px;width:42px;height:40px;font-size:21px;color:var(--navy)}.top-title{font-weight:700;font-size:16px}.top-right{display:flex;align-items:center;gap:10px}.pill{border:1px solid var(--line);border-radius:20px;padding:7px 11px;color:var(--muted);font-size:12px}.avatar{background:#eaf1f8;color:var(--navy);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;font-weight:700}.content{padding:24px;max-width:1500px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.pagehead h1{margin:0;font-size:23px;color:var(--navy)}.sub{color:var(--muted);margin-top:4px;font-size:12px}.btn{border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:white;font-weight:600}.btn.gold{background:var(--gold);color:#172536}.btn.light{background:#edf3f9;color:var(--navy);border:1px solid var(--line)}.btn.red{background:#fff0f0;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;box-shadow:0 2px 8px #183b5b08}.stat .cap{font-size:12px;color:var(--muted)}.stat .value{font-size:24px;font-weight:750;color:var(--navy);margin-top:7px}.stat .hint{font-size:11px;color:var(--muted);margin-top:5px}.section{margin-top:20px}.section h3{font-size:15px;margin:0 0 12px;color:var(--navy)}.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:600px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #edf1f5;font-size:12px}th{background:#f8fafc;color:#66778a;font-weight:650}tr:last-child td{border-bottom:0}.tag{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;background:#eaf6f0;color:var(--green)}.tag.warn{background:#fff5df;color:#9b6b0c}.tag.red{background:#fff0f0;color:var(--red)}.dashboard-note{padding:14px 16px;background:#fff9e9;border:1px solid #f0dfb5;border-radius:12px;color:#725b25;margin-top:16px}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.searchbox{display:none;align-items:center;gap:7px;border:1px solid #cdd8e5;border-radius:9px;padding:0 10px;background:white}.searchbox.open{display:flex}.searchbox input{border:0;outline:0;padding:10px 2px;min-width:180px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}.field label{font-size:11px;color:var(--muted);font-weight:650}.field input,.field select,.field textarea{border:1px solid #d9e1ea;border-radius:8px;padding:10px;background:white;min-width:0}.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}.row .field{flex:1;min-width:130px}.formcard{background:white;border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:16px}.muted{color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted)}.hide{display:none!important}.modalback{position:fixed;inset:0;background:#10243b77;display:none;align-items:center;justify-content:center;padding:15px;z-index:20}.modalback.show{display:flex}.modal{background:white;border-radius:15px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal h3{margin:0 0 15px;color:var(--navy)}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#102b50;color:white;padding:11px 16px;border-radius:9px;z-index:40;display:none;box-shadow:0 5px 20px #0002}.toast.show{display:block}.mobile-nav{display:none}.login{position:fixed;inset:0;background:linear-gradient(135deg,#102b50,#1e5c9a);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.login.show{display:flex}.loginbox{background:white;border-radius:18px;padding:28px;width:min(390px,100%);text-align:center}.loginbox .logo{margin:0 auto 12px}.loginbox h2{margin:0;color:var(--navy)}.loginbox p{color:var(--muted);font-size:12px}.loginbox input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:8px 0 12px;text-align:center;letter-spacing:4px}.two{display:grid;grid-template-columns:1.2fr .8fr;gap:15px}.checkrow{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}.filehint{font-size:11px;color:var(--muted);margin-top:8px}.suggestion-list{display:flex;flex-direction:column;gap:5px;margin-top:6px}.suggestion-list button{text-align:left;display:flex;justify-content:space-between;gap:10px}.suggestion-list button.active{outline:2px solid var(--blue);background:#eaf2fb}.bill-input{width:88px;padding:8px;border:1px solid #cbd7e4;border-radius:7px}.bill-input:focus,#itSearch:focus{outline:2px solid #8db8e5;border-color:var(--blue)}.bill-flow{font-size:11px;color:var(--muted);margin:6px 0 12px}
+.print-inv{color:#172536}.print-inv h2{color:#102b50;margin:0}.print-meta{display:flex;justify-content:space-between;gap:10px;margin:14px 0;font-size:12px}.print-status{display:inline-block;padding:6px 11px;border:2px solid #16835d;color:#16835d;font-weight:700;border-radius:6px;height:fit-content}.print-status.due{border-color:#b27b16;color:#9b6b0c}.print-tot{margin-left:auto;width:240px;margin-top:12px;font-size:12px}.print-tot div{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid #edf1f5}
+@media print{.sidebar,.topbar,.modalfoot,.no-print{display:none!important}.content{padding:0}.modalback{position:static;background:none;display:block!important;padding:0}.modal{width:100%;max-height:none;box-shadow:none;border-radius:0;padding:0}.app{display:none!important}}
+@media(max-width:850px){.sidebar{position:fixed;z-index:10;left:-260px;top:0;bottom:0;transition:.2s}.sidebar.open{left:0}.content{padding:16px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{padding:0 14px}.two{grid-template-columns:1fr}.top-right .pill{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:9px}.stat .value{font-size:20px}.pagehead{align-items:flex-start;flex-direction:column}.pagehead h1{font-size:20px}.content{padding:13px}.card{padding:13px}}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="logo">MS</div><div><strong>My Store</strong><small>Project 1 · Management</small></div></div>
+ <nav class="nav">
+  <div class="navlabel">WORKSPACE</div>
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+  <button data-page="invoices"><span class="ico">▤</span>Invoices</button>
+  <button data-page="inventory"><span class="ico">▦</span>Inventory</button>
+  <button data-page="parties"><span class="ico">♙</span>Customers & Suppliers</button>
+  <button data-page="ledger"><span class="ico">▥</span>Ledger & Cashbook</button>
+  <button data-page="reports"><span class="ico">▧</span>Reports</button>
+  <div class="navlabel">MANAGEMENT</div>
+  <button data-page="imports"><span class="ico">⇧</span>Import / Export</button>
+  <button data-page="settings"><span class="ico">⚙</span>Settings & Security</button>
+ </nav>
+</aside>
+<main class="main">
+<header class="topbar"><div class="top-left"><button class="hamb" id="hamb" aria-label="Open menu">☰</button><div><div class="top-title" id="topTitle">Dashboard</div><div class="sub" id="today"></div></div></div><div class="top-right"><span class="pill" id="syncStatus">● Saved on device</span><button class="btn light small" id="lockBtn">Lock</button><div class="avatar">P1</div></div></header>
+<div class="content" id="content"></div>
+</main></div>
+<div class="modalback" id="modalback"><div class="modal" id="modal"></div></div><div class="toast" id="toast"></div>
+<div class="login" id="login"><div class="loginbox"><div class="logo">MS</div><h2>My Store</h2><p>Private owner access · Prototype PIN: 1234</p><input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="Enter PIN"><button class="btn" style="width:100%" id="loginBtn">Unlock workspace</button><p id="loginMsg"></p><button class="btn light small" id="googleBtn">Continue with Google (demo)</button></div></div>
+<script>
+const STORAGE_KEY='my_store_project1_state_v1';
+const defaultState={
+ page:'dashboard',items:[
+ {id:1,name:'Jump Kaan Black CD70',sku:'JK-CD70-BLK',cat:'Body Parts',qty:12,cost:210,rate:290,unit:'pcs'},
+ {id:2,name:'Brake Shoe Plate CD70',sku:'BSP-CD70',cat:'Brake',qty:4,cost:180,rate:250,unit:'pcs'},
+ {id:3,name:'Footrest Rod CD70',sku:'FR-CD70',cat:'Frame',qty:0,cost:120,rate:175,unit:'pcs'},
+ {id:4,name:'Clutch Cable CG125',sku:'CC-CG125',cat:'Cables',qty:24,cost:90,rate:140,unit:'pcs'},
+ {id:5,name:'Mirror Set Universal',sku:'MS-UNI',cat:'Accessories',qty:3,cost:250,rate:350,unit:'set'}],
+ parties:[{id:1,name:'Ali Traders',type:'Customer',phone:'03001234567',balance:12500},{id:2,name:'Prime Plus',type:'Supplier',phone:'03111234567',balance:28000},{id:3,name:'Ahmed',type:'Customer',phone:'03009876543',balance:4500}],
+ invoices:[],payments:[],expenses:[],nextId:6,invoiceId:1,pin:'1234',locked:false
+};
+function loadState(){
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(raw){
+   const parsed=JSON.parse(raw);
+   if(parsed && typeof parsed==='object'){
+    return Object.assign({}, defaultState, parsed);
+   }
+  }
+ }catch(e){}
+ return JSON.parse(JSON.stringify(defaultState));
+}
+function saveState(){
+ try{
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+ }catch(e){}
+}
+const state=loadState();
+const money=n=>'Rs '+Number(n||0).toLocaleString('en-PK');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const date=()=>new Date().toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+document.getElementById('today').textContent=date();document.getElementById('hamb').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{go(b.dataset.page);document.getElementById('sidebar').classList.remove('open')});
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2300)}
+function go(p){state.page=p;saveState();document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('topTitle').textContent=({dashboard:'Dashboard',invoices:'Invoices',inventory:'Inventory',parties:'Customers & Suppliers',ledger:'Ledger & Cashbook',reports:'Reports',imports:'Import / Export',settings:'Settings & Security'})[p];render()}
+function searchTools(id,placeholder){return `<div class="toolbar"><button class="btn light small" onclick="toggleSearch('${id}')">⌕ Search</button><div class="searchbox" id="${id}"><span>⌕</span><input placeholder="${placeholder}" oninput="filterRows(this)"><button class="btn light small" onclick="closeSearch('${id}')">×</button></div></div>`}
+function toggleSearch(id){document.getElementById(id).classList.toggle('open');if(document.getElementById(id).classList.contains('open'))document.querySelector('#'+id+' input').focus()}
+function closeSearch(id){let e=document.getElementById(id);e.classList.remove('open');e.querySelector('input').value='';filterRows(e.querySelector('input'))}
+function filterRows(inp){let q=inp.value.toLowerCase(),table=inp.closest('.card,.section,.formcard')?.querySelector('tbody')||document.querySelector('tbody');if(!table)return;[...table.rows].forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
+function render(){let c=document.getElementById('content');({dashboard:dash,invoices:invoicePage,inventory:inventoryPage,parties:partiesPage,ledger:ledgerPage,reports:reportsPage,imports:importsPage,settings:settingsPage})[state.page](c)}
+function dash(c){let low=state.items.filter(x=>x.qty<=5);c.innerHTML=`<div class="pagehead"><div><h1>Good day 👋</h1><div class="sub">Your business workspace at a glance</div></div><span class="tag">Private dashboard</span></div>
+<div class="grid"><div class="card stat"><div class="cap">Inventory items</div><div class="value">${state.items.length}</div><div class="hint">Active item records</div></div><div class="card stat"><div class="cap">Low / out of stock</div><div class="value">${low.length}</div><div class="hint">Needs attention</div></div><div class="card stat"><div class="cap">Customers</div><div class="value">${state.parties.filter(p=>p.type==='Customer').length}</div><div class="hint">Saved party records</div></div><div class="card stat"><div class="cap">Suppliers</div><div class="value">${state.parties.filter(p=>p.type==='Supplier').length}</div><div class="hint">Saved suppliers</div></div></div>
+<div class="dashboard-note">🔒 Privacy mode: sales, profit, cash and customer balances are intentionally hidden from the dashboard.</div>
+<div class="section"><h3>Stock attention</h3><div class="tablewrap"><table><thead><tr><th>Item</th><th>SKU</th><th>Available</th><th>Status</th></tr></thead><tbody>${low.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.sku)}</td><td>${x.qty} ${x.unit}</td><td><span class="tag ${x.qty===0?'red':'warn'}">${x.qty===0?'Out of stock':'Low stock'}</span></td></tr>`).join('')||'<tr><td colspan="4">All stock levels look good.</td></tr>'}</tbody></table></div></div>`}
+function invoicePage(c){
+c.innerHTML=`<div class="pagehead"><div><h1>Invoices</h1><div class="sub">Choose the document you want to create</div></div></div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr))">
+${[['Sale','↗','Customer sale invoice','Sale'],['Purchase','↙','Supplier purchase invoice','Purchase'],['Sale Return','↩','Return from customer','Sale Return'],['Purchase Return','↪','Return to supplier','Purchase Return'],['Quotation','▤','Price offer for customer','Quotation'],['Proforma','▧','Proforma / advance invoice','Proforma']].map(a=>`<button class="card" style="text-align:left;border:1px solid var(--line);color:var(--ink)" onclick="openBilling('${a[0]}')"><div style="font-size:27px;color:var(--blue)">${a[1]}</div><h3 style="margin:8px 0 4px;color:var(--navy)">${a[0]}</h3><div class="sub">${a[2]}</div><div style="margin-top:13px;color:var(--blue);font-weight:700">Create ${a[0]} →</div></button>`).join('')}
+</div>
+<div class="section card"><div class="pagehead" style="margin-bottom:12px"><div><h3 style="margin:0">Invoice history</h3><div class="sub">Saved invoices and payment status</div></div>${searchTools('invSearch','Search invoice, party or type')}</div>
+<div class="tablewrap"><table><thead><tr><th>No.</th><th>Date</th><th>Type</th><th>Party</th><th>Total</th><th>Received</th><th>Balance</th><th>Payment</th><th>Status</th><th></th></tr></thead><tbody>${state.invoices.map(i=>`<tr><td>${i.no}</td><td>${i.date}</td><td>${i.type}</td><td>${esc(i.party)}</td><td>${money(i.total)}</td><td>${money(i.received||0)}</td><td>${money(Math.max(0,i.total-(i.received||0)))}</td><td>${i.paymentMethod||'—'}</td><td><span class="tag ${i.paymentStatus==='Unpaid'?'red':i.paymentStatus==='Partial'?'warn':''}">${i.paymentStatus||'Unpaid'}</span></td><td><button class="btn light small" onclick="printInvoice('${i.no}')">Print</button></td></tr>`).join('')||'<tr><td colspan="10" class="empty">No invoices yet.</td></tr>'}</tbody></table></div></div>`;
+}
+function openBilling(type){
+state.billingType=type;
+let parties=state.parties.filter(p=>type==='Sale'||type==='Sale Return'?p.type==='Customer':type==='Purchase'||type==='Purchase Return'?p.type==='Supplier':true);
+let opts=parties.map(p=>`<option>${esc(p.name)}</option>`).join('');
+document.getElementById('topTitle').textContent=type+' Billing';
+document.getElementById('content').innerHTML=`<div class="pagehead"><div><button class="btn light small" onclick="go('invoices')">← Back to invoices</button><h1 style="margin-top:12px">${type} Invoice</h1><div class="sub">Enter items, choose cash or credit, then save or print</div></div><span class="tag">New ${type}</span></div>
+<div class="formcard"><div class="row"><div class="field"><label>${type==='Sale'||type==='Sale Return'?'Customer':'Supplier / Party'}</label><select id="billParty">${opts}</select></div><div class="field"><label>Invoice date</label><input id="billDate" type="date" value="${new Date().toISOString().slice(0,10)}"></div><div class="field"><label>Invoice number</label><input value="INV-${String(state.invoiceId).padStart(4,'0')}" disabled></div></div></div>
+<div class="formcard"><h3>Items</h3><div class="field"><label>Search item by name or SKU</label><input id="itSearch" placeholder="Type item name or code, e.g. jump kaan" autocomplete="off" oninput="suggestItems()" onkeydown="searchKeydown(event)"><div id="suggestions" class="suggestion-list"></div><div class="bill-flow">Workflow: Select item → Quantity → Rate → next item search. Keyboard: ↑ / ↓ select, Enter confirm.</div></div><div class="tablewrap"><table><thead><tr><th>Item</th><th>Available stock</th><th>Quantity</th><th>Rate</th><th>Amount</th><th></th></tr></thead><tbody id="billRows"><tr><td colspan="6" class="empty">Search and select items to add them.</td></tr></tbody></table></div><div class="row" style="justify-content:flex-end;margin-top:14px"><h3 id="billTotal">Grand Total: Rs 0</h3></div></div>
+<div class="formcard"><h3>Payment type</h3><div class="row" style="align-items:stretch"><label class="card" style="flex:1;min-width:180px;cursor:pointer"><input type="radio" name="billPayType" value="Cash" checked onchange="paymentTypeChanged()"> <b>Cash</b><div class="sub">Payment received in full when saving the invoice.</div></label><label class="card" style="flex:1;min-width:180px;cursor:pointer"><input type="radio" name="billPayType" value="Credit" onchange="paymentTypeChanged()"> <b>Credit</b><div class="sub">Outstanding amount is added to the party ledger.</div></label></div>
+<div class="row" id="cashMethodRow"><div class="field"><label>Cash received through</label><select id="cashMethod"><option>Cash</option><option>Bank transfer</option><option>Card</option><option>JazzCash</option><option>EasyPaisa</option></select></div></div>
+<div class="sub" id="payHint">Cash selected: invoice will be marked PAID automatically on save.</div></div>
+<div class="toolbar"><button class="btn light" onclick="go('invoices')">Cancel</button><button class="btn" oncl
