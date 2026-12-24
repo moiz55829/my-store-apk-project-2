@@ -17,16 +17,25 @@ jobs:
           distribution: temurin
           java-version: 17
       - run: npm install
-      
-      # Assets generation step
+
       - name: Generate App Icons
         run: |
-          npm install -g @capacitor/assets
-          # Create temporary assets folder and copy icon
-          mkdir -p assets
-          cp icon.png assets/icon.png
-          cp icon.png assets/splash.png || true
-          npx capacitor-assets generate --android
+          ICON_SRC=""
+          if [ -f "icon.png" ]; then
+            ICON_SRC="icon.png"
+          elif [ -f "assets/icon.png" ]; then
+            ICON_SRC="assets/icon.png"
+          fi
+
+          if [ -n "$ICON_SRC" ]; then
+            npm install -g @capacitor/assets
+            mkdir -p assets
+            cp "$ICON_SRC" assets/icon.png
+            cp "$ICON_SRC" assets/splash.png || true
+            npx capacitor-assets generate --android || true
+          else
+            echo "icon.png not found in repo root; skipping icon generation."
+          fi
 
       - run: npx cap add android
       - run: npx cap sync android
